@@ -135,20 +135,20 @@ get_cards_all_cards_by_phase <- function(phase_id) {
   )
   
   hasNextPage <- first_call$data$phase$cards$pageInfo$hasNextPage
-  end_cursor <- first_call$data$phase$cards$pageInfo$startCursor
-  
+  end_cursor <- first_call$data$phase$cards$pageInfo$endCursor
+
   while (hasNextPage) {
-    
+
     call_api <- execute_pipefy_query(
       "next_pages",
       query_get_cards_phase_other_cards,
       variables = list(phase = "", phase_id = phase_id, after = end_cursor)
     )
-    
-    first_call <- append(first_call, call_api)  
-    
+
+    first_call <- append(first_call, call_api)
+
     hasNextPage <- call_api$data$phase$cards$pageInfo$hasNextPage
-    end_cursor <- call_api$data$phase$cards$pageInfo$startCursor
+    end_cursor <- call_api$data$phase$cards$pageInfo$endCursor
   }
   
   return(first_call)
