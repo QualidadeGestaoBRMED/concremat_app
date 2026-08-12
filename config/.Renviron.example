@@ -1,0 +1,32 @@
+# Copie este arquivo para "config/.Renviron" (mesma pasta) e preencha os
+# valores reais. O .Renviron nunca deve ser commitado — já está no
+# .gitignore. Em produção (Render), essas mesmas 4 variáveis são cadastradas
+# no painel do serviço (Environment), não em arquivo nenhum.
+
+# --- Pipefy -----------------------------------------------------------
+
+# Token de acesso à API do Pipefy (GraphQL). Precisa incluir o prefixo
+# "Bearer " antes do token, exatamente como abaixo.
+#
+# Como gerar: no Pipefy, clique no seu avatar/perfil → Personal Access
+# Tokens → gere um novo token com permissão de leitura/escrita nos pipes
+# usados por este app.
+token=Bearer SEU_TOKEN_AQUI
+
+# Endpoint GraphQL do Pipefy. É fixo, não muda por conta/organização.
+PIPEFY_URL=https://api.pipefy.com/graphql
+
+# --- Login do app -------------------------------------------------------
+
+# Usuário usado na tela de login.
+APP_USER=usuario_exemplo
+
+# Hash (não a senha em texto puro!) usado para validar o login. Para
+# gerar, rode uma vez no R:
+#
+#   scrypt::hashPassword("sua_senha_aqui")
+#
+# ...e cole o resultado abaixo. Guarde a senha original em algum
+# cofre/gerenciador separado — depois de gerado o hash, a senha em texto
+# puro não é recuperável a partir dele (e não precisa ser).
+APP_PASSWORD_HASH=HASH_GERADO_PELO_SCRYPT_AQUI
