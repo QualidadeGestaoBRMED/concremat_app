@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y \
 COPY . /srv/shiny-server/
 
 # Instale os pacotes R necessários
-RUN R -e "install.packages(c('shiny', 'bslib', 'DT', 'tidyverse', 'ghql', 'jsonlite'))"
+RUN R -e "install.packages(c('shiny', 'bslib', 'DT', 'tidyverse', 'ghql', 'jsonlite', 'reactable', 'shinyWidgets', 'shinymanager'))"
 
 # Exponha a porta do Shiny
 EXPOSE 3838

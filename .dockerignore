@@ -1,0 +1,6 @@
+.git
+.gitignore
+.Renviron
+config/.Renviron
+tests
+.codex
