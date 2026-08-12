@@ -1,6 +1,14 @@
 library(shiny)
 library(bslib)
 
+# Rótulo (com ícone de loading em HTML) usado como opção inicial do select
+# "Etapa de Aprovação", antes dos dados do Pipefy chegarem. Assim que a busca
+# no servidor termina, ele é substituído pelas opções reais (updateVirtualSelect
+# em server.R) — nenhuma chamada nova, só um placeholder mais claro.
+select_loading_label <- as.character(
+  tagList(icon("spinner", class = "fa-spin"), " Carregando opções...")
+)
+
 js <- "
 $(document).ready(function(){
   var $justifique = $('#justifique');
@@ -133,6 +141,37 @@ app_theme_css <- "
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-sm);
     padding: 24px;
+  }
+
+  /* ---------- filtro de etapa (radio) ---------- */
+
+  .brmed-filter-radio .shiny-options-group {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 20px;
+    row-gap: 6px;
+    margin: 0;
+  }
+
+  .brmed-filter-radio .radio-inline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    color: var(--text-strong);
+  }
+
+  .brmed-filter-radio input[type='radio'] {
+    accent-color: var(--brand-teal);
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    position: static;
+    flex: 0 0 auto;
   }
 
   .brmed-field-label {
@@ -318,6 +357,21 @@ ui <- fluidPage(
       width = 5,
       class = "brmed-card",
       div(
+        style = "margin: 0 0 16px;",
+        p("Filtrar por etapa", class = "brmed-field-label"),
+        div(
+          class = "brmed-filter-radio",
+          radioButtons(
+            inputId = "etapa_filtro",
+            label = NULL,
+            choices = c("Todos", "Aprovação PGR", "Aprovação PCMSO"),
+            selected = "Todos",
+            inline = TRUE
+          )
+        )
+      ),
+
+      div(
         style = "display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap;",
         div(
           style = "display: flex; column-gap: 10px; align-items: end; flex-wrap: nowrap; width: 100%;",
@@ -327,15 +381,13 @@ ui <- fluidPage(
             shinyWidgets::virtualSelectInput(
               inputId = "card_id",
               label = NULL,
-              choices = list(
-                "Aprovação PGR" = NULL,
-                "Aprovação PCMSO" = NULL
-              ),
+              choices = setNames(list(NULL), select_loading_label),
               multiple = FALSE,
               search = TRUE,
               optionsCount = 8,
               disableOptionGroupCheckbox = FALSE,
               dropboxWrapper = "body",
+              html = TRUE,
               width = "100%"
             )
           ),

@@ -38,13 +38,22 @@ server <- function(input, output, session) {
     pgr_list <- pgr_choises()
     pcmso_list <- pcmso_choises()
 
-    shinyWidgets::updateVirtualSelect(
-      inputId = "card_id",
-      label = NULL,
-      choices = list(
+    filtro <- input$etapa_filtro %||% "Todos"
+
+    choices <- switch(
+      filtro,
+      "Aprovação PGR" = list("Aprovação PGR" = as.list(pgr_list)),
+      "Aprovação PCMSO" = list("Aprovação PCMSO" = as.list(pcmso_list)),
+      list(
         "Aprovação PGR" = as.list(pgr_list),
         "Aprovação PCMSO" = as.list(pcmso_list)
       )
+    )
+
+    shinyWidgets::updateVirtualSelect(
+      inputId = "card_id",
+      label = NULL,
+      choices = choices
     )
 
   })
