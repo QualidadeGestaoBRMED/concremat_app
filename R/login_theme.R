@@ -170,33 +170,32 @@ login_head_auth <- tags$head(
     .brmed-login-brands {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 22px;
     }
 
     .brmed-login-brands img.brmed-logo {
-      width: 132px;
-      height: 30px;
+      height: 102px;
+      width: auto;
       object-fit: contain;
     }
 
     .brmed-login-divider {
       width: 1px;
-      height: 46px;
+      height: 64px;
       background: rgba(255, 255, 255, 0.25);
     }
 
-    .brmed-login-partner-chip {
-      background: #fff;
-      border-radius: 8px;
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-    }
-
-    .brmed-login-partner-chip img {
-      height: 54px;
+    /* O logo da Concremat é feito de traços finos (outline), então mesmo
+       maior que o BR MED ele lê mais leve/fraco. Compensamos com uma
+       sombra branca bem sutil empilhada, que reforça o traço sem
+       distorcer o desenho da marca — e com tamanho maior que o BR MED. */
+    .brmed-login-brands img.concremat-logo {
+      height: 111px;
       width: auto;
       object-fit: contain;
+      filter:
+        drop-shadow(0 0 0.5px #fff)
+        drop-shadow(0 0 0.5px #fff);
     }
 
     .brmed-login-eyebrow {
@@ -266,12 +265,9 @@ login_tags_top <- tags$div(
   class = "brmed-login-hero",
   tags$div(
     class = "brmed-login-brands",
-    tags$img(src = "img/brmed-horizontal-white.png", alt = "BR MED", class = "brmed-logo"),
+    tags$img(src = "img/brmed-vertical-white.png", alt = "BR MED", class = "brmed-logo"),
     tags$div(class = "brmed-login-divider"),
-    tags$div(
-      class = "brmed-login-partner-chip",
-      tags$img(src = "img/logo-concremat.png", alt = "Concremat")
-    )
+    tags$img(src = "img/logo-concremat-white.png", alt = "Concremat", class = "concremat-logo")
   ),
   tags$div(
     style = "position: relative; z-index: 1;",

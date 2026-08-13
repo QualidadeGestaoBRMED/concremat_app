@@ -95,21 +95,28 @@ app_theme_css <- "
     flex-wrap: wrap;
     row-gap: 8px;
     column-gap: 18px;
-    background: var(--surface-card);
-    border: 1px solid var(--border-subtle);
+    background: var(--brand-navy);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-sm);
     padding: 20px 28px;
     margin: 0 0 20px;
   }
 
-  .brmed-app-header img.brmed-logo { height: 36px; }
-  .brmed-app-header img.concremat-logo { height: 60px; }
+  .brmed-app-header img.brmed-logo { height: 87px; width: auto; }
+
+  /* Mesmo reforço de traço usado no login: o logo Concremat (ícone outline
+     + fonte mais leve) lê mais fraco que o BR MED, mesmo em altura parecida. */
+  .brmed-app-header img.concremat-logo {
+    height: 90px;
+    filter:
+      drop-shadow(0 0 0.5px #fff)
+      drop-shadow(0 0 0.5px #fff);
+  }
 
   .brmed-app-header-divider {
     width: 1px;
     height: 44px;
-    background: var(--border-default);
+    background: rgba(255, 255, 255, 0.25);
   }
 
   /* ---------- título de seção, abaixo do header ---------- */
@@ -127,8 +134,8 @@ app_theme_css <- "
       padding: 16px 20px;
       column-gap: 12px;
     }
-    .brmed-app-header img.brmed-logo { height: 24px; }
-    .brmed-app-header img.concremat-logo { height: 40px; }
+    .brmed-app-header img.brmed-logo { height: 57px; width: auto; }
+    .brmed-app-header img.concremat-logo { height: 60px; }
     .brmed-app-header-divider { height: 30px; }
     .brmed-section-title { font-size: 19px; }
   }
@@ -345,9 +352,9 @@ ui <- fluidPage(
 
   div(
     class = "brmed-app-header",
-    img(src = "img/brmed-horizontal-color.png", alt = "BR MED", class = "brmed-logo"),
+    img(src = "img/brmed-vertical-white.png", alt = "BR MED", class = "brmed-logo"),
     div(class = "brmed-app-header-divider"),
-    img(src = "img/logo-concremat.png", alt = "Concremat", class = "concremat-logo")
+    img(src = "img/logo-concremat-white.png", alt = "Concremat", class = "concremat-logo")
   ),
 
   h2("Aprovação Documental", class = "brmed-section-title"),
